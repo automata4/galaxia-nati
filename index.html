@@ -1,0 +1,229 @@
+HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Galaxia Nati ❤️</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #000; color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden; display: flex; justify-content: center; align-items: center;
+        }
+
+        /* Contenedores de cada escena */
+        .scene {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 2s ease-in-out, transform 3s ease-in-out;
+            pointer-events: none; text-align: center;
+            z-index: 1;
+        }
+
+        .active { opacity: 1; pointer-events: auto; }
+        .zoom-out { transform: scale(0.1); opacity: 0; }
+        
+        /* Escena 1: Botón */
+        #scene-btn { 
+            background:url('flores.jpeg')center/cover no-repeat;
+        }
+        #btn-iniciar {
+            padding: 15px 30px; font-size: 24px; border: none; border-radius: 50px;
+            background: linear-gradient(45deg, #ff758c 0%, #ff7eb3 100%);
+            color: white; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 117, 140, 0.5);
+            transition: transform 0.3s;
+        }
+        #btn-iniciar:hover { transform: scale(1.05); }
+
+        /* Escena 2: Solcito */
+        #scene-sun { background: radial-gradient(circle, #2a1a0a 0%, #000000 100%); }
+        .imagen-sol {
+            width: 300px; height: 300px; object-fit: cover; border-radius: 50%;
+            box-shadow: 0 0 50px #ffdf00, 0 0 100px #ff8c00;
+            margin-bottom: 20px;
+        }
+        .texto-sol { font-size: 28px; text-shadow: 2px 2px 4px #000; padding: 0 20px; line-height: 1.4;}
+
+        /* Escena 3: Planetas */
+        #scene-planets { 
+            background: radial-gradient(circle, #1a1a2e 0%, #000000 100%); 
+        }
+        .planet-container { position: relative; width: 100vw; height: 100vh; overflow: visible;}
+        
+        /* Estilo base para todos los planetas (sombra esférica) */
+        .planet {
+            position: absolute; border-radius: 50%; display: flex;
+            justify-content: center; align-items: center; flex-direction: column;
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.8), 0 0 10px rgba(255,255,255,0.2);
+            animation: float 6s infinite ease-in-out alternate;
+        }
+
+        /* ---------------------------------------------------
+           PLANETAS PRINCIPALES (Usarán las imágenes que descargues) 
+           --------------------------------------------------- */
+        .planet.tequiero { background-image: url('planeta_tequiero.jpeg'); }
+        .planet.ojitos { background-image: url('planeta_ojitos.jpeg'); }
+        .planet.maravillosa { background-image: url('planeta_maravillosa.jpeg'); }
+        .planet.unica { background-image: url('planeta_unica.jpeg'); }
+        .planet.preciosa { background-image: url('planeta_preciosa.jpeg'); }
+        .planet.juiciosa { background-image: url('planeta_juiciosa.jpeg'); }
+        .planet.trabajadora { background-image: url('planeta_trabajadora.jpeg'); }
+        .planet.buenamadre { background-image: url('planeta_buenamadre.jpeg'); }
+
+        /* ---------------------------------------------------
+           PLANETAS DE RELLENO (Usan código 3D, no necesitan imagen) 
+           --------------------------------------------------- */
+        .planet.relleno-1 { background: radial-gradient(circle at 30% 30%, #527de2 0%, #1e3a7a 70%, #000 100%); }
+        .planet.relleno-2 { background: radial-gradient(circle at 30% 30%, #68b4f5 0%, #2f72a8 40%, #468c34 70%, #000 100%); }
+        .planet.relleno-3 { background: radial-gradient(circle at 30% 30%, #dcb190 0%, #b8865d 40%, #754620 80%, #000 100%); }
+        .planet.relleno-4 { background: radial-gradient(circle at 30% 30%, #e26344 0%, #872e18 70%, #000 100%); }
+        .planet.relleno-5 { background: radial-gradient(circle at 30% 30%, #e0ac72 0%, #9c6c39 70%, #000 100%); }
+        .planet.relleno-6 { background: radial-gradient(circle at 30% 30%, #b5a999 0%, #544d44 70%, #000 100%); }
+        .planet.relleno-7 { background: radial-gradient(circle at 30% 30%, #f4f4f4 0%, #a6a6a6 70%, #000 100%); }
+
+        /* Estilo del texto de los planetas */
+        .planet span {
+            margin-top: 125%; font-size: 18px; white-space: nowrap;
+            background: rgba(0,0,0,0.7); padding: 5px 12px; border-radius: 20px;
+            text-shadow: 1px 1px 2px #000;
+        }
+        @keyframes float { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+
+        /* Escena 4: Galaxia */
+        #scene-galaxy {
+            background: url('galaxia.jpeg') center/cover;
+        }
+        .texto-galaxia { font-size: 32px; background: rgba(0,0,0,0.5); padding: 25px; border-radius: 15px; line-height: 1.5;}
+
+        /* Escena 5: Final con Fotos Integradas */
+        #scene-final { background: #000; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 30px; padding: 40px; align-items: center;}
+        .img-final-container { display: flex; flex-direction: column; gap: 20px; }
+        .img-final-extra {
+            width: 250px; height: 350px; object-fit: cover; border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            transition: transform 0.5s;
+        }
+        .img-final-extra:hover { transform: scale(1.05); }
+        .texto-final { font-size: 26px; line-height: 1.7; max-width: 600px; text-shadow: 1px 1px 3px rgba(255,255,255,0.3); margin: 0 auto;}
+        .corazon { color: #ff4d4d; animation: latido 1.5s infinite; display: inline-block; font-size: 1.3em;}
+        @keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="scene-btn" class="scene active">
+        <button id="btn-iniciar">feliz cumple mes Nati❤️</button>
+    </div>
+
+    <div id="scene-sun" class="scene">
+        <img src="foto.jpeg" alt="Mi Sol" class="imagen-sol">
+        <div class="texto-sol">
+            tu eres mi solcito<br>la luz que ilumina mis dias<br>y la razon de mis sonrisas
+        </div>
+    </div>
+
+    <div id="scene-planets" class="scene">
+        <div class="planet-container" id="planet-box"></div>
+    </div>
+
+    <div id="scene-galaxy" class="scene">
+        <div class="texto-galaxia">
+            todo esto eres para mi<br>eres como una galaxia digna de admirar<br>y yo soy tu planeta al cual le das vida...
+        </div>
+    </div>
+
+    <div id="scene-final" class="scene">
+        <div class="img-final-container">
+             <img src="cati_sol.jpeg" alt="" class="img-final-extra">
+        </div>
+        <div class="texto-final">
+            sea como seas, me vas a gustar siempre como eres, asi con todo lo que incluya amarte, tu y mati son parte importante de mi <div class="corazon">❤️</div>
+        </div>
+        <div class="img-final-container">
+            <img src="cati_jersey.jpeg" alt="" class="img-final-extra">
+        </div>
+    </div>
+
+    <script>
+        const btnIniciar = document.getElementById('btn-iniciar');
+        const sceneBtn = document.getElementById('scene-btn');
+        const sceneSun = document.getElementById('scene-sun');
+        const scenePlanets = document.getElementById('scene-planets');
+        const sceneGalaxy = document.getElementById('scene-galaxy');
+        const sceneFinal = document.getElementById('scene-final');
+
+        const planetasData = [
+            // Planetas principales (Imágenes)
+            { texto: "te quiero", className: "tequiero", top: "15%", left: "10%", size: "85px", delay: "0s" },
+            { texto: "me encanta tus ojitos", className: "ojitos", top: "25%", left: "70%", size: "95px", delay: "1s" },
+            { texto: "eres maravillosa", className: "maravillosa", top: "50%", left: "20%", size: "115px", delay: "0.5s" },
+            { texto: "unica", className: "unica", top: "60%", left: "80%", size: "75px", delay: "1.5s" },
+            { texto: "preciosa", className: "preciosa", top: "80%", left: "40%", size: "90px", delay: "2s" },
+            { texto: "juiciosa", className: "juiciosa", top: "10%", left: "45%", size: "65px", delay: "0.2s" },
+            { texto: "trabajadora", className: "trabajadora", top: "40%", left: "50%", size: "100px", delay: "1.2s" },
+            { texto: "buena madre", className: "buenamadre", top: "75%", left: "15%", size: "105px", delay: "0.8s" },
+            
+            // Planetas de relleno (Código 3D)
+            { texto: "", className: "relleno-1", top: "20%", left: "85%", size: "40px", delay: "0.3s" },
+            { texto: "", className: "relleno-2", top: "70%", left: "5%", size: "50px", delay: "1.7s" },
+            { texto: "", className: "relleno-3", top: "85%", left: "75%", size: "45px", delay: "0.9s" },
+            { texto: "", className: "relleno-4", top: "5%", left: "25%", size: "35px", delay: "1.1s" },
+            { texto: "", className: "relleno-5", top: "55%", left: "90%", size: "60px", delay: "2.2s" },
+            { texto: "", className: "relleno-6", top: "35%", left: "5%", size: "55px", delay: "0.6s" },
+            { texto: "", className: "relleno-7", top: "90%", left: "55%", size: "30px", delay: "1.4s" }
+        ];
+
+        const planetBox = document.getElementById('planet-box');
+        planetasData.forEach(p => {
+            const div = document.createElement('div');
+            div.className = `planet ${p.className}`;
+            div.style.width = p.size;
+            div.style.height = p.size;
+            div.style.top = p.top;
+            div.style.left = p.left;
+            div.style.animationDelay = p.delay;
+            
+            if (p.texto !== "") {
+                const span = document.createElement('span');
+                span.innerText = p.texto;
+                div.appendChild(span);
+            }
+            
+            planetBox.appendChild(div);
+        });
+
+        btnIniciar.addEventListener('click', () => {
+            sceneBtn.classList.remove('active');
+            sceneSun.classList.add('active');
+
+            setTimeout(() => {
+                sceneSun.classList.add('zoom-out');
+                setTimeout(() => {
+                    sceneSun.classList.remove('active');
+                    scenePlanets.classList.add('active');
+                }, 1000); 
+            }, 6000);
+
+            setTimeout(() => {
+                scenePlanets.classList.add('zoom-out');
+                setTimeout(() => {
+                    scenePlanets.classList.remove('active');
+                    sceneGalaxy.classList.add('active');
+                }, 1000);
+            }, 14000); 
+
+            setTimeout(() => {
+                sceneGalaxy.classList.add('zoom-out');
+                setTimeout(() => {
+                    sceneGalaxy.classList.remove('active');
+                    sceneFinal.classList.add('active');
+                }, 1000);
+            }, 22000); 
+        });
+    </script>
+</body>
+</html>
